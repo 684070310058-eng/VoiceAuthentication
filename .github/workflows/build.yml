@@ -1,0 +1,53 @@
+name: 🔨 Build Check
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    name: Build on Windows
+    runs-on: windows-latest
+
+    steps:
+      # 1. Checkout โค้ด
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
+
+      # 2. ติดตั้ง .NET 9 SDK
+      - name: ⚙️ Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      # 3. Restore NuGet packages
+      - name: 📦 Restore NuGet packages
+        run: dotnet restore VoiceAuthentication.csproj
+
+      # 4. Build
+      - name: 🔨 Build (Debug)
+        run: dotnet build VoiceAuthentication.csproj --configuration Debug --no-restore
+
+      # 5. Build Release
+      - name: 🚀 Build (Release)
+        run: dotnet build VoiceAuthentication.csproj --configuration Release --no-restore
+
+      # 6. Publish self-contained exe
+      - name: 📦 Publish self-contained EXE
+        run: |
+          dotnet publish VoiceAuthentication.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -o ./publish
+
+      # 7. Upload artifact (ดาวน์โหลดได้จาก Actions tab)
+      - name: ⬆️ Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoiceAuthentication-win-x64
+          path: ./publish/VoiceAuthentication.exe
+          retention-days: 7

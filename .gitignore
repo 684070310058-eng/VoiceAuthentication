@@ -33,6 +33,15 @@ artifacts/
 # VS Code
 .vscode/
 
+# Publish profiles (ข้อมูล path เฉพาะเครื่อง)
+**/Properties/PublishProfiles/*.pubxml.user
+
+# .gitattributes (auto-generated โดย VS)
+# .gitattributes  ← เก็บไว้ถ้ามีการตั้งค่า line endings
+
+# csproj.user (ข้อมูล setting เฉพาะคนใช้)
+*.csproj.user
+
 # ── Voice Database ──────────────────────────────────────────
 # ไม่อัปโหลดเสียงของผู้ใช้ขึ้น GitHub (ความเป็นส่วนตัว)
 VoiceDB/

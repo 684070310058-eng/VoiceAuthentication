@@ -1,0 +1,47 @@
+## ── C# / .NET ──────────────────────────────────────────────
+# Build output
+bin/
+obj/
+out/
+
+# Publish output
+publish/
+
+# Visual Studio cache / options
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# NuGet packages (restored automatically)
+packages/
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# MSBuild
+*.log
+*.binlog
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# VS Code
+.vscode/
+
+# ── Voice Database ──────────────────────────────────────────
+# ไม่อัปโหลดเสียงของผู้ใช้ขึ้น GitHub (ความเป็นส่วนตัว)
+VoiceDB/
+
+# Temp recording file
+temp_verify.wav
+*.tmp.wav
+
+# ── OS Files ────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
